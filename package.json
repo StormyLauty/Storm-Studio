@@ -1,0 +1,71 @@
+{
+  "name": "stormz-studio",
+  "version": "1.5.7",
+  "description": "Cliente de escritorio de Stormz Studio",
+  "main": "app/principal/main.js",
+  "scripts": {
+    "test": "node --test pruebas/unidad.test.js",
+    "instalador": "bash herramientas/publica.sh"
+  },
+  "author": "Stormz",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "private": true,
+  "build": {
+    "appId": "com.stormzstudio.escritorio",
+    "productName": "Stormz Studio",
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "app/recursos/icono.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Stormz Studio",
+      "artifactName": "Stormz-Studio-Setup-${version}.exe",
+      "installerLanguages": [
+        "es_ES",
+        "en_US"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://tu-servidor.example.com/stormz-app/actualiza/"
+      }
+    ]
+  }
+}

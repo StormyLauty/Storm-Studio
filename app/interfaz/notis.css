@@ -1,0 +1,35 @@
+/* campanita y modo fiesta (web, Windows e iPhone) */
+.campana{position:relative;display:grid!important;place-items:center;flex:none;width:36px;height:36px;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#eeecfa;cursor:pointer;-webkit-app-region:no-drag;transition:transform .3s cubic-bezier(.2,2,.3,1)}
+.campana:hover{transform:scale(1.12)}
+.campana svg{width:19px!important;height:19px!important;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 3px}
+.campana i{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:linear-gradient(135deg,#ff4d8d,#8b6bff);color:#fff;font:900 10px/17px system-ui;font-style:normal;text-align:center}
+.campana i[hidden]{display:none}
+.campana.suena svg{animation:cam-suena 1.1s ease-in-out 2}
+.campana.urge{border-color:#ff5470;animation:cam-urge 1.4s ease-out infinite}
+@keyframes cam-suena{15%{transform:rotate(22deg)}30%{transform:rotate(-18deg)}45%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}}
+@keyframes cam-urge{from{box-shadow:0 0 0 0 rgba(255,84,112,.6)}to{box-shadow:0 0 0 12px rgba(255,84,112,0)}}
+.campana-panel{position:fixed;z-index:950;width:min(360px,calc(100vw - 20px));max-height:min(70dvh,560px);overflow-y:auto;padding:12px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:#151327;color:#eeecfa;font:13.5px var(--sans,system-ui,sans-serif);box-shadow:0 30px 70px -20px #000;animation:cam-cae .3s cubic-bezier(.2,1.4,.3,1)}
+.campana-panel[hidden]{display:none}
+@keyframes cam-cae{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.campana-panel header{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px;padding:0;background:none;border:0;position:static;height:auto}.campana-panel header b{font-size:17px;font-weight:900}
+.campana-panel header button{border:0;background:none;color:#b9a6ff;font:inherit;font-weight:800;cursor:pointer}
+.campana-panel .aviso{--p:#9d7bff;display:flex;flex-direction:column;gap:2px;width:100%;margin-bottom:8px;padding:11px 14px;text-align:left;border:0;border-left:4px solid var(--p);border-radius:14px;background:color-mix(in srgb,var(--p) 13%,transparent);color:inherit;font:inherit;cursor:pointer;animation:cam-cae .35s calc(var(--i)*45ms) backwards}
+.campana-panel .aviso.p1{--p:#ff5470}.campana-panel .aviso.p2{--p:#ffb454}.campana-panel .aviso.p3{--p:#45e39c}
+.campana-panel .aviso.leido{opacity:.45}.campana-panel .aviso small{opacity:.55;font-size:11px}
+.campana-panel p{margin:0;padding:22px;text-align:center;opacity:.6}
+.campana-panel h4{margin:14px 4px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.campana-records{display:grid;grid-template-columns:1fr 1fr;gap:7px}.campana-records div{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05)}.campana-records b{font-size:18px;font-weight:900}.campana-records span{font-size:11px;opacity:.6}
+.aviso-toast{--p:#9d7bff;position:fixed;z-index:960;right:14px;top:calc(env(safe-area-inset-top,0px) + 52px + var(--n,0)*74px);display:flex;flex-direction:column;gap:2px;width:min(330px,calc(100vw - 28px));padding:12px 16px;text-align:left;border:1px solid var(--p);border-radius:18px;background:#1b1830;color:#fff;font:13.5px var(--sans,system-ui,sans-serif);box-shadow:0 20px 40px -18px #000;cursor:pointer;animation:cam-entra .45s cubic-bezier(.2,1.4,.3,1) backwards}
+.aviso-toast.p1{--p:#ff5470}.aviso-toast.p2{--p:#ffb454}.aviso-toast.p3{--p:#45e39c}
+@keyframes cam-entra{from{opacity:0;transform:translateX(60px)}}
+.fiesta{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden}
+.fiesta canvas{position:absolute;inset:0;width:100%;height:100%}
+.fiesta.n3{background:radial-gradient(90% 70% at 50% 40%,rgba(139,107,255,.28),transparent 70%);animation:fiesta-color 4s linear infinite}
+@keyframes fiesta-color{to{filter:hue-rotate(360deg)}}
+.fiesta-cartel{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;max-width:min(520px,90vw);padding:20px 32px;text-align:center;border-radius:30px;border:2px solid rgba(255,255,255,.4);background:linear-gradient(135deg,rgba(255,77,141,.94),rgba(139,107,255,.94));color:#fff;font:15px var(--sans,system-ui,sans-serif);box-shadow:0 30px 80px -20px #ff4d8d;animation:fiesta-entra .7s cubic-bezier(.2,2,.3,1) backwards,fiesta-late 1.2s .8s ease-in-out infinite}
+.fiesta-cartel small{letter-spacing:.25em;font-weight:900;font-size:11px}.fiesta-cartel b{font-size:26px;font-weight:900;line-height:1.2}
+.fiesta.n3 .fiesta-cartel b{font-size:34px}
+@keyframes fiesta-entra{from{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-12deg)}}
+@keyframes fiesta-late{50%{transform:translate(-50%,-50%) scale(1.05)}}
+.fiesta button{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.fiesta,.fiesta *,.campana,.campana *,.campana-panel *,.aviso-toast{animation:none!important}}

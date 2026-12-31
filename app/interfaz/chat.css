@@ -1,0 +1,96 @@
+/* El chat, igual en Windows e iPhone */
+.chat{--c:#ffa07a;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;container-type:inline-size;background:radial-gradient(120% 45% at 50% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent 70%);animation:c-llega .42s cubic-bezier(.2,1.1,.3,1) backwards}
+@keyframes c-llega{from{opacity:0;transform:translateY(18px) scale(.975)}}
+.sale .chat,.chat.sale{animation:c-sale .24s ease-in forwards}
+@keyframes c-sale{to{opacity:0;transform:translateY(14px) scale(.95)}}
+.chat.suelta{box-shadow:inset 0 0 0 2px var(--c);border-radius:18px}
+.chat button,.chat select,.chat textarea{font-family:inherit;color:inherit}
+.chat button{cursor:pointer}
+
+.c-barra{display:flex;align-items:center;gap:11px;flex:none;min-width:0}
+.c-orbe{position:relative;display:flex;flex:none;align-items:center;justify-content:center;gap:5px;width:38px;height:38px;border-radius:50%;background:conic-gradient(from 210deg,#3ea6ff,#8b6bff,#ff4d8d,var(--c),#3ea6ff);box-shadow:0 6px 20px -6px var(--c);transition:box-shadow .4s}
+.c-orbe i{width:4px;height:10px;border-radius:4px;background:#fff;animation:c-parpadeo 4.6s infinite}
+@keyframes c-parpadeo{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.c-orbe.grande{width:76px;height:76px;gap:11px;margin-bottom:8px;animation:c-flota 3.4s ease-in-out infinite}.c-orbe.grande i{width:8px;height:20px;border-radius:8px}
+@keyframes c-flota{50%{transform:translateY(-7px)}}
+/* el latido es un aro corto que cabe en el margen del chat: un brillo más grande se recorta en los bordes */
+.chat.trabaja .c-barra .c-orbe{animation:c-late 1.6s ease-out infinite}
+@keyframes c-late{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 65%,transparent)}75%,100%{box-shadow:0 0 0 8px transparent}}
+.c-quien{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.c-titulo{font:900 15px var(--titulo,var(--display,system-ui));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-quien>div{display:flex;align-items:center;gap:9px;min-width:0}
+.c-cat{display:flex;align-items:center;gap:6px;flex:none;padding-left:9px;border-radius:99px;background:color-mix(in srgb,var(--c) 17%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.c-cat i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chat .c-cat select{background:transparent;border:0;padding:3px 6px 3px 0;font-size:12px;font-weight:800;max-width:170px}.chat .c-cat select:disabled{opacity:1;appearance:none;padding-right:11px}
+.c-info{display:flex;gap:9px;min-width:0;overflow:hidden;white-space:nowrap;font-size:11px;opacity:.5}
+.chat .c-mini{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;transition:transform .25s cubic-bezier(.2,2,.3,1),background .2s}
+.chat .c-mini:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+
+.c-hilo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;padding:10px 4px;user-select:text;-webkit-user-select:text;scrollbar-width:thin}
+.msj{position:relative;flex:none;align-self:stretch;max-width:1200px;padding:0 4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;animation:c-globo .35s cubic-bezier(.2,1,.3,1) backwards}
+.msj.yo{align-self:flex-end;max-width:min(84%,860px);padding:10px 15px;border-radius:18px;background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.08)}
+@keyframes c-globo{from{opacity:0;transform:translateY(10px)}}
+.msj.yo pre{margin:8px 0;padding:11px;border-radius:12px;background:#06060d;overflow:auto;font-size:12.5px;line-height:1.45}.msj.yo code{background:rgba(0,0,0,.35);border-radius:5px;padding:1px 5px}
+
+.c-vacio{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;text-align:center;padding:14px;user-select:none;animation:c-llega .5s backwards}
+.c-vacio b{font:900 21px var(--titulo,var(--display,system-ui))}.c-vacio>span:not(.c-orbe){opacity:.6}
+/* elegir categoría en un chat nuevo */
+.c-vacio.quieto,.chat .c-vacio.quieto .c-sug button{animation:none}
+.c-sug{display:flex;flex-direction:column;gap:8px;margin-top:14px;width:min(360px,100%)}
+.chat .c-sug button{padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);font-size:13.5px;text-align:left;animation:c-llega .45s calc(.08s + var(--i)*.07s) backwards;transition:transform .25s cubic-bezier(.2,1.8,.3,1),border-color .2s}
+.chat .c-sug button:hover{transform:translateX(5px);border-color:var(--c)}
+.chat .c-sug button::before{content:'✦ ';color:var(--c)}
+
+.c-vivo{flex:none;min-width:0;padding:6px 10px}.c-vivo:empty{display:none}
+.c-puntos{display:inline-flex;gap:4px}
+.c-form{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:26px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.05);transition:border-color .25s,box-shadow .25s}
+.c-form:focus-within{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 14%,transparent)}
+.chat .c-form textarea{display:block;width:100%;border:0;background:none;resize:none;outline:0;min-height:40px;max-height:140px;padding:9px 10px;font-size:15px;line-height:1.45}
+.c-adj{display:flex;flex-wrap:wrap;gap:6px}.c-adj:empty{display:none}
+.c-adj>span{display:flex;align-items:center;gap:6px;font-size:12px;padding:5px 5px 5px 11px;border-radius:99px;background:rgba(255,255,255,.09);animation:c-globo .35s cubic-bezier(.2,1.6,.3,1) backwards}.c-adj .mal{background:rgba(255,80,100,.22)}
+.chat .c-adj button{background:none;border:0;padding:0 6px}
+.c-pie{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chat .c-clip{width:38px;height:38px;padding:0;font-size:19px;border-radius:50%}
+.chat .c-pie select{font-size:12px;padding:7px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:#1a1830;max-width:126px}
+.chat .c-enviar,.chat .c-parar{margin-left:auto;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;transition:transform .35s cubic-bezier(.2,2.4,.3,1),background .25s,box-shadow .3s,border-radius .3s}
+.c-enviar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,2,.3,1)}
+.chat .c-enviar.listo{background:linear-gradient(135deg,#ff4d8d,#8b6bff);box-shadow:0 10px 24px -8px #ff4d8d;transform:scale(1.08);animation:c-aviso 2.2s ease-in-out infinite}
+@keyframes c-aviso{50%{box-shadow:0 0 0 7px rgba(255,77,141,.13),0 10px 24px -8px #ff4d8d}}
+.chat .c-enviar.listo:hover{transform:scale(1.18) rotate(-6deg)}.c-enviar.listo:hover svg{transform:translateY(-2px)}
+.chat .c-enviar.listo:active{transform:scale(.9)}
+.c-enviar.lanza svg{animation:c-despega .55s cubic-bezier(.5,0,.2,1)}
+@keyframes c-despega{45%{transform:translateY(-34px);opacity:0}46%{transform:translateY(30px);opacity:0}}
+.chat .c-enviar[hidden],.chat .c-parar[hidden],.chat .c-deshacer[hidden]{display:none}
+.chat .c-parar{background:#b83250;border-radius:15px;animation:c-anillo 1.4s ease-out infinite}.c-parar i{width:14px;height:14px;border-radius:4px;background:#fff}
+@keyframes c-anillo{from{box-shadow:0 0 0 0 rgba(255,80,120,.55)}to{box-shadow:0 0 0 12px rgba(255,80,120,0)}}
+.c-fallo{margin:0}
+
+@container (max-width:380px){.c-info{display:none}.chat .c-pie select{max-width:96px}.msj.yo{max-width:92%}}
+@media(prefers-reduced-motion:reduce){.chat,.chat *{animation:none!important;transition:none!important}}
+/* con el selector de categoría la bienvenida se encoge para que quepa sin cortarse */
+/* el selector de categorías cabe entero en la bienvenida */
+.c-vacio:has(.ct){gap:5px;padding:4px 8px}.c-vacio:has(.ct) .c-orbe.grande{width:48px;height:48px;gap:7px;margin:0}.c-vacio:has(.ct) .c-orbe.grande i{width:5px;height:13px}
+.c-vacio .ct{margin-top:8px}.c-vacio:has(.ct) .c-sug{margin-top:10px}.quieto .ct-caja{animation:none}
+
+/* chat primero: cabecera y caja compactas, la conversación se queda con el espacio */
+.chat{gap:6px;padding:8px 12px 10px}
+.c-barra{gap:9px}.c-barra .c-orbe{width:28px;height:28px;gap:4px}.c-barra .c-orbe i{width:3px;height:8px}
+.c-quien{flex-direction:row;align-items:center;gap:10px}.c-titulo{flex:0 1 auto;min-width:0;font-size:14px}.c-quien>div{flex:1}
+.c-hilo{gap:14px;font-size:15px}
+.c-form{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:6px;padding:7px 8px;border-radius:24px}
+.c-adj{width:100%;order:0}.c-pie{display:contents}
+.chat .c-clip{order:1;width:40px;height:40px}
+.chat .c-form textarea{order:2;flex:1;width:0;min-width:0;max-height:220px;padding:9px 6px}
+.chat .c-enviar,.chat .c-parar{order:3;margin:0;width:40px;height:40px}
+.c-form::after{content:'';order:4;width:100%}
+.chat .c-pie select,.chat .c-deshacer{order:5;font-size:11px;padding:3px 8px;min-height:26px;background:rgba(255,255,255,.06)}
+.chat .c-pie select option{background:#1a1830}
+.c-form::after{margin-top:-6px}
+@container (max-width:560px){.c-quien{flex-direction:column;align-items:flex-start;gap:2px}.c-info{display:none}}
+
+/* trabajando se puede seguir escribiendo: detener y enviar van juntos */
+.chat .c-parar:not([hidden])~.c-enviar{margin-left:8px}
+.msj.yo.cola{opacity:.8;border:1px dashed color-mix(in srgb,var(--c) 70%,#fff)}
+.cola-pie{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;opacity:.95}
+.cola-pie button{margin-left:auto;border:0;border-radius:99px;padding:5px 12px;cursor:pointer;background:#fff;color:#4c1d95;font:inherit;font-weight:700}
+.chat .c-adj{max-height:96px;overflow-y:auto}

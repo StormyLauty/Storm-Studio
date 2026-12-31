@@ -1,0 +1,37 @@
+/* selector de categorías: aire entre piezas, sin cajas apretadas */
+.ct{width:min(440px,100%);margin:0 auto;text-align:center;user-select:text;-webkit-user-select:text}
+.ct button{font:inherit;color:inherit;cursor:pointer}
+.ct-caja{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));animation:ct-entra .35s cubic-bezier(.2,1.2,.3,1) both}
+.ct-caja>small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.ct-grupo,.ct-acciones,.ct-pie,.ct-colores{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ct-pieza{position:relative;display:inline-flex;max-width:100%}
+.ct .ct-chip,.ct .ct-mas,.ct .ct-crear,.ct .ct-suave,.ct .ct-fuerte,.ct .ct-peligro{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;max-width:100%;margin:0;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:13px;font-weight:700;line-height:1.2;transition:transform .25s cubic-bezier(.2,1.8,.3,1),background .2s,border-color .2s,box-shadow .25s}
+.ct-chip i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--k);box-shadow:0 0 10px var(--k)}
+.ct-chip>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ct .ct-chip:hover,.ct .ct-mas:hover,.ct .ct-suave:hover{transform:translateY(-2px);border-color:var(--k,rgba(255,255,255,.3))}
+.ct .ct-chip[aria-pressed=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 22%,transparent);box-shadow:0 10px 22px -12px var(--k)}
+.ct-chip[aria-pressed=true]::after{content:'✓';color:var(--k);font-weight:900}
+.ct .ct-mas,.ct .ct-suave{background:none;opacity:.75}
+.ct-acciones{width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.ct .ct-crear{border:1px dashed rgba(255,209,102,.55);background:rgba(255,209,102,.07)}
+.ct .ct-crear b{font-size:16px;color:#ffd166;transition:transform .35s cubic-bezier(.2,1.8,.3,1)}
+.ct .ct-crear:hover{transform:translateY(-2px);border-style:solid}.ct .ct-crear:hover b{transform:rotate(90deg)}
+.ct .ct-fuerte{border:0;background:linear-gradient(120deg,#ff4d8d,#8b6bff);color:#fff;box-shadow:0 12px 24px -12px #ff4d8d}
+.ct .ct-peligro{border:0;background:linear-gradient(120deg,#ff5570,#c2305f);color:#fff;box-shadow:0 12px 24px -12px #ff5570}
+.ct button:disabled{opacity:.6;cursor:default}
+.ct .ct-x{position:absolute;top:-8px;right:-7px;display:grid;place-items:center;width:24px;height:24px;margin:0;padding:0;border:2px solid #14121f;border-radius:50%;background:#ff5570;color:#fff;font-size:15px;font-weight:800;line-height:1;animation:ct-salta .3s cubic-bezier(.2,2,.3,1) both}
+.ordenando .ct-pieza{animation:ct-tiembla .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+.ct-muestra{display:flex;justify-content:center;min-height:44px;align-items:center;max-width:100%}
+.ct .ct-muestra .ct-chip{min-height:44px;padding:10px 22px;font-size:15px;border-color:var(--k);background:color-mix(in srgb,var(--k) 20%,transparent);box-shadow:0 14px 30px -14px var(--k);cursor:default}
+.ct input{width:100%;box-sizing:border-box;margin:0;padding:12px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.28);color:inherit;font:inherit;font-size:16px;text-align:center;outline:none;transition:border-color .2s,box-shadow .2s}
+.ct input:focus{border-color:#8b6bff;box-shadow:0 0 0 4px rgba(139,107,255,.18)}
+.ct .ct-colores{gap:12px}
+.ct .ct-colores button{width:28px;height:28px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--k);transition:transform .25s cubic-bezier(.2,1.8,.3,1),box-shadow .2s}
+.ct .ct-colores button:hover{transform:scale(1.14)}
+.ct .ct-colores button[aria-checked=true]{transform:scale(1.14);box-shadow:0 0 0 3px #14121f,0 0 0 5px var(--k)}
+.ct-caja p{margin:0;font-size:13px;opacity:.8}
+.ct-caja p.ct-aviso{color:#ff8b9b;opacity:1;font-weight:700}.ct-caja p.ct-aviso:empty{display:none}
+@keyframes ct-entra{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes ct-salta{from{transform:scale(0)}}
+@keyframes ct-tiembla{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@media(prefers-reduced-motion:reduce){.ct *{animation:none!important;transition:none!important}}

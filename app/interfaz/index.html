@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Stormz Studio</title>
+<link rel="stylesheet" href="fuentes.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="actividad.css">
+<link rel="stylesheet" href="categorias.css">
+<link rel="stylesheet" href="foxy.css">
+<link rel="stylesheet" href="notis.css">
+</head>
+<body>
+<header id="barra">
+  <i class="logo" aria-hidden="true"></i><b data-nombre>Stormz Studio</b>
+  <span class="hueco"></span>
+  <span id="sinred" role="status" hidden><span class="giro"></span>Sin conexión, reintentando…</span>
+  <button type="button" id="b-actualiza" hidden></button>
+  <span id="raiz"><span class="foxy-sitio"></span></span>
+  <span id="sitio-campana" hidden></span>
+  <button type="button" id="b-chatapps" title="Chat de las apps" hidden><i class="mini-orbe"></i>Chat de apps</button>
+  <button type="button" id="b-gym" title="GYM" hidden><svg viewBox="0 0 24 24"><path d="M2 12h20M5 7v10M8 5v14M16 5v14M19 7v10"/></svg>GYM</button>
+  <button type="button" id="b-agenda" title="Calendario (Ctrl+Mayús+A)" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 2v5M16 2v5"/></svg>Calendario</button>
+  <button type="button" id="b-distribucion" title="Distribución"><svg viewBox="0 0 32 24"><rect x="2" y="2" width="13" height="20"/><rect x="17" y="2" width="13" height="9"/><rect x="17" y="13" width="13" height="9"/></svg>Distribución</button>
+  <button type="button" id="b-cuenta">Cuenta</button>
+</header>
+
+<section id="cargando" class="pantalla"><i class="logo grande"></i><h1 data-nombre>Stormz Studio</h1><p><span class="giro"></span>Recuperando tu sesión…</p></section>
+
+<section id="login" class="pantalla" hidden>
+  <form id="f-login" novalidate>
+    <i class="logo grande"></i><h1 data-nombre>Stormz Studio</h1><p>El mismo usuario y contraseña de tu web</p>
+    <label>Usuario<input id="usuario" autocomplete="username" spellcheck="false"></label>
+    <label>Contraseña<input id="clave" type="password" autocomplete="current-password"></label>
+    <details><summary>Servidor</summary><input id="servidor" spellcheck="false" aria-label="Dirección del servidor"></details>
+    <p id="error" class="c-fallo" role="alert" hidden></p>
+    <button id="entrar" type="submit">Iniciar sesión</button>
+    <label class="casilla"><input type="checkbox" id="recordar"> Recordarme siempre en este dispositivo</label>
+    <small id="nota-recordar">La sesión se guarda cifrada por Windows.</small>
+  </form>
+</section>
+
+<section id="fallo-red" class="pantalla" hidden><i class="logo grande"></i><h1>No llego a tu VPS</h1><p>Revisa tu conexión a internet. Tu sesión sigue guardada.</p>
+  <div><button type="button" id="reintenta">Reintentar</button><button type="button" id="otra-cuenta" class="suave">Cerrar sesión</button></div></section>
+
+<main id="app" hidden>
+  <div id="mesa"><div id="tiras"></div><div id="contenidos"></div><div id="separadores"></div></div>
+</main>
+
+<div id="guia" hidden></div>
+<div id="menu" role="menu" hidden></div>
+
+<dialog id="confirma"><form method="dialog"><p></p><div><button value="no" class="suave">Cancelar</button><button value="si">Sí</button></div></form></dialog>
+
+<dialog id="cuenta">
+  <form method="dialog"><header><h2>Cuenta y dispositivos</h2><button class="suave">Cerrar</button></header></form>
+  <div id="lista-sesiones"></div>
+  <div class="fila"><button type="button" id="cierra-otras" class="suave">Cerrar las demás sesiones</button><button type="button" id="cerrar-sesion">Cerrar sesión</button></div>
+  <label class="casilla"><input type="checkbox" id="inicio-windows"> Abrir al iniciar Windows</label>
+  <div class="fila"><small id="version"></small><small id="estado-actualiza"></small><button type="button" id="busca-actualiza" class="suave">Buscar actualizaciones</button></div>
+</dialog>
+
+<script src="arbol.js"></script>
+<script src="actividad.js"></script>
+<script src="categorias.js"></script>
+<script src="chat.js"></script>
+<script src="notis.js"></script>
+<script src="app.js"></script>
+<script src="foxy.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* generado desde la web por herramientas/foxy.py: no editar aquí */
+#foxy{position:fixed;left:0;top:0;z-index:45;pointer-events:none;will-change:transform}
+#foxy[hidden],#fx-menu[hidden],#fx-marca[hidden]{display:none}
+#fx-perro{width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;position:relative}
+#fx-perro:active{cursor:grabbing}
+#fx-perro svg{display:block;width:100%;height:100%;overflow:visible}
+#foxy.derecha svg{transform:scaleX(-1)}
+#foxy svg g,#foxy svg ellipse,.mini g,.mini ellipse{transform-box:fill-box;transform-origin:center}
+#foxy .perro{transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+#foxy .cabeza{transform-origin:50% 90%;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+#foxy .cola{transform-origin:0 100%}
+#foxy .oreja.izq{transform-origin:80% 10%}
+#foxy .oreja.der{transform-origin:20% 10%}
+#foxy .pupila{transform:translate(var(--ox,0),var(--oy,0));transition:transform .12s ease-out}
+#foxy .parpado,.mini .parpado{transform:scaleY(0);transform-origin:50% 0}
+.mini .cerrado,.mini .bocaza,.mini .enboca,.mini .rubor{opacity:0}
+#foxy .cerrado,#foxy .bocaza,#foxy .enboca{opacity:0}
+#foxy .lengua{transform-origin:50% 0;transform:scaleY(0);transition:transform .25s}
+#foxy .rubor{opacity:0;transition:opacity .3s}
+#foxy .torso{animation:fx-respira 3.2s ease-in-out infinite}
+#foxy .cabeza{animation:fx-cabeceo 3.2s ease-in-out infinite}
+#foxy .cola{animation:fx-cola 1.8s ease-in-out infinite}
+#foxy.feliz .cola,#foxy.mimo .cola,#foxy.ladra .cola{animation:fx-cola .22s linear infinite}
+#foxy.feliz .lengua,#foxy.corre .lengua,#foxy.cuelga .lengua,#foxy.pata .lengua,#foxy.rueda .lengua,#foxy.salta .lengua{transform:scaleY(1)}
+#foxy.feliz .lengua{animation:fx-jadeo .35s ease-in-out infinite}
+#foxy.feliz .perro{animation:fx-brinco .5s ease-in-out infinite}
+#foxy.mimo .rubor{opacity:.75}
+#foxy.mimo .cabeza{animation:fx-mimo .8s ease-in-out infinite}
+#foxy.corre .p1,#foxy.corre .p4{animation:fx-paso .26s ease-in-out infinite alternate}
+#foxy.corre .p2,#foxy.corre .p3{animation:fx-paso .26s -.26s ease-in-out infinite alternate}
+#foxy.corre .perro{animation:fx-trote .26s ease-in-out infinite alternate}
+#foxy.corre .oreja{animation:fx-oreja .26s ease-in-out infinite alternate}
+#foxy.corre .cola{animation:fx-cola .3s infinite}
+#foxy.pisa .perro{animation:fx-trote .15s ease-in-out infinite alternate}
+#foxy.pisa .p1,#foxy.pisa .p3{animation:fx-paso .15s ease-in-out infinite alternate}
+#foxy.salta .p1,#foxy.salta .p3{transform:rotate(38deg) translate(-4px,-6px)}
+#foxy.salta .p2,#foxy.salta .p4{transform:rotate(-38deg) translate(4px,-6px)}
+#foxy.salta .oreja.izq{transform:rotate(35deg)}
+#foxy.salta .oreja.der{transform:rotate(-35deg)}
+#foxy.sienta .perro{transform:translateY(2px)}
+#foxy.sienta .torso{animation:none;transform:rotate(-12deg) scale(.95)}
+#foxy.sienta .p3,#foxy.sienta .p4{transform:translateY(-4px) scale(1.2,.55)}
+#foxy.pata .p1{transform-origin:50% 0;animation:fx-pata 1.1s ease-in-out infinite}
+#foxy.pata .cabeza{animation:none;transform:rotate(-8deg)}
+#foxy.rueda .perro{transform-origin:50% 65%;animation:fx-rueda 1.3s cubic-bezier(.5,0,.4,1)}
+#foxy.duerme .perro{transform:translateY(8px) scaleY(.9)}
+#foxy.duerme .p1,#foxy.duerme .p2,#foxy.duerme .p3,#foxy.duerme .p4{transform:translateY(-10px) scaleY(.6)}
+#foxy.duerme .cabeza{animation:none;transform:translateY(22px) rotate(9deg)}
+#foxy.duerme .torso{animation:fx-respira 4.5s ease-in-out infinite}
+#foxy.duerme .cola{animation:none}
+#foxy.bostezo .bocaza{opacity:1;animation:fx-boca 1.5s ease-in-out}
+#foxy.bostezo .cabeza{animation:none;transform:rotate(-7deg) translateY(-6px)}
+#foxy.come .cabeza{animation:fx-come .3s ease-in-out infinite}
+#foxy.come .bocaza{opacity:1;animation:fx-mastica .3s infinite}
+#foxy.come .cola{animation:fx-cola .2s infinite}
+#foxy.rasca .p4{animation:fx-rasca .14s ease-in-out infinite alternate}
+#foxy.rasca .cabeza{animation:none;transform:rotate(13deg)}
+#foxy.rasca .oreja.der{animation:fx-oreja .14s infinite alternate}
+#foxy.estornudo .cabeza{animation:fx-estornudo 1s}
+#foxy.estornudo .oreja{animation:fx-oreja .12s 6 alternate}
+#foxy.ladra .cabeza{animation:fx-ladra .26s ease-in-out 3}
+#foxy.ladra .bocaza{opacity:1;animation:fx-mastica .26s 3}
+#foxy.sacude .perro{animation:fx-sacude .12s linear infinite}
+#foxy.sacude .oreja{animation:fx-oreja .09s infinite alternate}
+#foxy.estira .perro{animation:fx-estira 1.5s ease-in-out}
+#foxy.estira .p1,#foxy.estira .p2{animation:fx-manos 1.5s ease-in-out}
+#foxy.cuelga .perro{transform-origin:50% 25%;animation:fx-cuelga .7s ease-in-out infinite alternate}
+#foxy.cuelga .p1,#foxy.cuelga .p2,#foxy.cuelga .p3,#foxy.cuelga .p4{animation:fx-paso .2s ease-in-out infinite alternate}
+#foxy.aplasta .perro{animation:fx-aplasta .38s}
+#foxy.con-pelota .enboca.pelota,#foxy.con-hueso .enboca.hueso{opacity:1}
+#foxy.con-pelota .lengua,#foxy.con-hueso .lengua{transform:scaleY(0)}
+#foxy[data-aire] #fx-perro{transition:scale 4s ease-in-out;transform-origin:50% 100%}
+#foxy[data-aire=inhala] #fx-perro,#foxy[data-aire=sosten] #fx-perro{scale:1.35}
+#foxy[data-aire=exhala] #fx-perro{scale:1;transition-duration:5s}
+#foxy .zz{position:absolute;right:2px;top:18%;font:900 15px var(--display);color:#c8c4ff;display:none;font-style:normal}
+#foxy.duerme .zz{display:block}
+#fx-globo{position:absolute;left:55%;bottom:96%;white-space:nowrap;background:#fff;color:#14121f;font:800 13px var(--display);padding:5px 11px;border-radius:14px 14px 14px 3px;opacity:0;transform:scale(.4);transform-origin:0 100%;transition:.28s cubic-bezier(.2,1.6,.4,1)}
+#fx-globo.ver{opacity:1;transform:none}
+.fx-cosa{position:fixed;left:0;top:0;z-index:43;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+.fx-cosa svg{display:block;width:100%;height:100%;animation:fx-aparece .4s cubic-bezier(.2,1.6,.4,1)}
+.fx-cosa.pelota,.fx-cosa.cae{pointer-events:none}
+#fx-boton{display:inline-flex;align-items:center;gap:7px;flex:none;margin-left:12px;padding:4px 15px 4px 8px;border-radius:999px;border:1px solid var(--line2);background:linear-gradient(120deg,rgba(255,45,111,.28),rgba(143,123,255,.28));cursor:pointer;font:900 13px var(--display);color:#fff;transition:transform .2s}
+#fx-boton svg{width:32px;height:30px}
+#fx-boton:hover{transform:translateY(-2px)}
+@media(max-width:720px){#fx-boton span{display:none}#fx-boton{padding:3px 6px;margin-left:auto}}
+#fx-menu{position:fixed;z-index:60;width:300px;max-height:calc(100vh - 90px);overflow:auto;padding:16px;border-radius:24px;background:rgba(18,16,30,.97);border:1px solid var(--line2);box-shadow:0 28px 70px -18px #000;animation:fx-menu .3s cubic-bezier(.2,1.4,.3,1) both;box-sizing:border-box}
+#fx-menu header{display:flex;justify-content:space-between;font:900 17px var(--display)}
+#fx-menu header small{color:#ff7ac3}
+#fx-menu h4{margin:14px 2px 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+#fx-menu div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#fx-menu button{border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;color:#fff;font-size:11.5px;padding:10px 3px;transition:transform .18s,background .18s}
+#fx-menu button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+#fx-menu button:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+#fx-menu button.si{border-color:#ff2d78}
+#fx-menu footer{display:flex;gap:7px;margin-top:14px}
+#fx-menu footer button{flex:1;font-size:11px;padding:8px 3px}
+#fx-marca{position:fixed;left:50%;top:76px;translate:-50% 0;z-index:59;display:flex;gap:10px;align-items:center;white-space:nowrap;padding:10px 18px;border-radius:999px;background:rgba(18,16,30,.96);border:1px solid var(--line2);font-size:13.5px;box-shadow:0 14px 40px -14px #000}
+#fx-marca button{border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;padding:4px 12px}
+.fx-caja{position:fixed;bottom:4px;z-index:44;translate:-50% 0;width:92px;height:92px;border:0;background:none;font-size:72px;cursor:pointer}
+.fx-caja:hover{transform:translateY(-8px) rotate(-4deg)}
+.fx-vuela{position:fixed;z-index:61;pointer-events:none;font:900 17px var(--display);animation:fx-vuela 1.4s ease-out both}
+@media(prefers-reduced-motion:reduce){#foxy *{animation:none!important}}
+#fx-menu button{display:flex;flex-direction:column;align-items:center;gap:5px}
+#fx-menu .mini-cosa{width:44px;height:30px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+#fx-menu .cosas button{cursor:grab;touch-action:none}
+#fx-menu .cosas button:hover .mini-cosa{animation:fx-mece .5s ease-in-out infinite alternate}
+#fx-menu h4{display:flex;justify-content:space-between;gap:8px}
+#fx-menu h4 em{font-style:normal;text-transform:none;letter-spacing:0;opacity:.85}
+#fx-menu footer .ico-fx{width:18px;height:18px}
+.fx-caja .ico-fx{width:80px;height:80px;stroke-width:1.3;fill:rgba(20,18,34,.9)}
+#fx-marca .ico-fx{width:18px;height:18px}
+#fx-marca .mini-cosa{width:26px;height:13px}
+.fx-cosa.en-mano svg{transform:scale(1.12);transition:transform .15s}
+.fx-cosa.en-mano{cursor:grabbing;filter:drop-shadow(0 18px 12px rgba(0,0,0,.5));pointer-events:none}
+#foxy{transition:width .55s cubic-bezier(.3,1.2,.4,1),height .55s cubic-bezier(.3,1.2,.4,1)}
+#fx-perro{transition:clip-path .55s}
+#foxy.encasa #fx-perro{clip-path:inset(12% 15% 0 15% round 46% 46% 0 0)}
+#foxy.encasa .zz{display:none}
+#foxy.encasa.duerme .zz{display:block;right:-14px;top:-6px}
+#foxy.encasa #fx-globo{bottom:112%}
+.mini .parpado{transform:scaleY(0)}
+#foxy .parpado{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .09s ease-in}
+#foxy .cerrado{transform-box:fill-box;transform-origin:50% 50%;opacity:0;transition:opacity .05s .05s}
+#foxy:is([data-blink],.duerme,.bostezo,.rasca,.estornudo,.mimo,.sacude,.estira) .parpado{transform:scaleY(1)}
+#foxy:is([data-blink],.duerme,.bostezo,.rasca,.estornudo,.mimo,.sacude,.estira) .cerrado{opacity:1}
+#foxy.mimo .cerrado{transform:scaleY(-1)}
+.fx-cosa.yendo{pointer-events:none}
+.fx-cosa svg{transform-origin:50% 100%}
+.fx-puf{position:fixed;width:0;height:0;z-index:70;pointer-events:none}
+.fx-puf i{position:absolute;display:block;border-radius:50%}
+.fx-puf .destello{width:46px;height:46px;margin:-23px;background:radial-gradient(circle,#fff,#ffd54a 40%,transparent 70%)}
+.fx-puf .anillo{width:40px;height:40px;margin:-23px;border:3px solid #ffb3d0}
+.fx-puf .humo{width:30px;height:30px;margin:-15px;background:radial-gradient(circle at 35% 30%,#fff,#cfc9ec)}
+.fx-puf .chispa{width:8px;height:8px;margin:-4px;border-radius:2px}
+.fx-esc{position:fixed;pointer-events:none}
+.fx-esc svg{width:100%;height:100%;overflow:visible}
+#foxy.yendose #fx-perro{pointer-events:none}
+#foxy.yendose .zz{display:none}
+#foxy.derecha .collar text{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
+#fx-menu{width:min(376px,calc(100vw - 16px));padding:14px;border-radius:28px;background:linear-gradient(165deg,rgba(34,26,58,.98),rgba(14,13,26,.98));border:1px solid rgba(255,255,255,.14);box-shadow:0 34px 80px -20px #000,0 0 0 1px rgba(139,107,255,.18),inset 0 1px 0 rgba(255,255,255,.08)}
+#fx-menu .fx-hero{display:flex;gap:13px;align-items:center;justify-content:flex-start;padding:12px;border-radius:20px;background:linear-gradient(120deg,rgba(255,45,111,.24),rgba(139,107,255,.26),rgba(62,123,255,.2));font:inherit}
+#fx-menu .fx-retrato{display:block;position:relative;width:92px;height:86px;flex:none}
+#fx-menu .fx-retrato svg{width:92px;height:86px;animation:fx-respira 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+#fx-menu .fx-cara{position:absolute;right:-6px;bottom:-4px;font-size:22px;font-style:normal;animation:fx-late 1.6s ease-in-out infinite}
+#fx-menu .fx-datos{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#fx-menu .fx-datos>b{font:900 21px var(--display);display:flex;justify-content:space-between;align-items:center}
+#fx-menu .fx-datos small{font-size:12.5px;color:#ff9cc6}
+#fx-menu .fx-niv{font:800 12px var(--display);color:#c9bbff}
+#fx-menu .fx-dice{font-size:12px;opacity:.75}
+#fx-menu .fx-xp{display:block;height:6px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden}
+#fx-menu .fx-xp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd54a,#ff5fa2);transition:width .6s cubic-bezier(.2,1.3,.4,1)}
+#fx-menu .fx-vida{margin:11px 2px}
+#fx-menu .fx-vida p{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:11.5px}
+#fx-menu .fx-vida span{width:86px;flex:none}
+#fx-menu .fx-vida u{flex:1;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff)) 0 0/var(--v) 100% no-repeat,rgba(255,255,255,.09);box-shadow:0 0 10px -3px var(--c);transition:background-size .6s cubic-bezier(.2,1.3,.4,1)}
+#fx-menu .fx-vida em{width:24px;text-align:right;font-style:normal;opacity:.6}
+#fx-menu .fx-pest{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.3)}
+#fx-menu .fx-pest button{flex:1;display:block;padding:7px 2px;border-radius:99px;background:transparent;font:800 12px var(--display);opacity:.7}
+#fx-menu .fx-pest button.si{background:linear-gradient(110deg,#ff2d72,#8b5cf6);opacity:1;border-color:transparent;box-shadow:0 8px 18px -8px #ff2d72}
+#fx-menu .fx-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}
+#fx-menu .fx-ficha{min-height:78px;justify-content:center;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.08);animation:fx-entra .34s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i)*28ms);font-size:11.5px}
+#fx-menu .fx-ficha b{font-size:27px;line-height:1;transition:transform .25s cubic-bezier(.2,2,.4,1)}
+#fx-menu .fx-ficha:hover{transform:translateY(-4px) scale(1.04);border-color:#a99cff;box-shadow:0 14px 24px -12px #8b6bff}
+#fx-menu .fx-ficha:hover b{transform:scale(1.35) rotate(-10deg)}
+#fx-menu .fx-ficha:active{transform:scale(.93)}
+#fx-menu .fx-pista{display:block;text-align:center;margin-top:8px;font-size:11px;opacity:.55}
+.fx-rueda{position:fixed;z-index:58;width:0;height:0}
+.fx-rueda button{position:absolute;left:-29px;top:-29px;width:58px;height:58px;padding:0;border-radius:50%;cursor:pointer;color:#fff;border:2px solid transparent;background:linear-gradient(#1b1730,#1b1730) padding-box,linear-gradient(135deg,#ff2d72,#8b5cf6,#3ea6ff) border-box;box-shadow:0 14px 28px -10px #000;translate:var(--x) var(--y);animation:fx-abanico .36s cubic-bezier(.2,1.7,.4,1) backwards;animation-delay:calc(var(--i)*30ms);transition:scale .18s cubic-bezier(.2,2,.4,1),box-shadow .2s}
+.fx-rueda button b{font-size:24px;line-height:1}
+.fx-rueda button span{position:absolute;left:50%;top:100%;translate:-50% 4px;font:800 10.5px var(--display);background:rgba(10,9,20,.94);padding:2px 8px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.fx-rueda button:hover{scale:1.22;box-shadow:0 0 24px #8b6bff;z-index:1}
+.fx-rueda button:hover span{opacity:1}
+.fx-rueda.sale button{translate:0 0;scale:.2;opacity:0;transition:.22s}
+body.lz-foco #foxy{display:none}
+@keyframes entra{from{opacity:0;transform:translateY(7px)}}
+@keyframes late{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes fx-respira{50%{transform:scale(1.035,1.05)}}
+@keyframes fx-cabeceo{50%{transform:translateY(1.5px)}}
+@keyframes fx-cola{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(14deg)}}
+@keyframes fx-jadeo{50%{transform:scaleY(.72)}}
+@keyframes fx-brinco{50%{transform:translateY(-9px)}}
+@keyframes fx-mimo{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(2px)}}
+@keyframes fx-paso{from{transform:translate(-7px,-4px) rotate(18deg)}to{transform:translate(7px,0) rotate(-18deg)}}
+@keyframes fx-trote{to{transform:translateY(-6px)}}
+@keyframes fx-oreja{to{transform:rotate(16deg)}}
+@keyframes fx-pata{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-105deg) translate(-4px,-2px)}50%{transform:rotate(-85deg)}}
+@keyframes fx-rueda{50%{transform:translateY(-34px) rotate(180deg)}to{transform:rotate(360deg)}}
+@keyframes fx-boca{0%,100%{transform:scale(.2)}45%,70%{transform:scale(1.25,1.5)}}
+@keyframes fx-come{50%{transform:translateY(16px) rotate(3deg)}}
+@keyframes fx-mastica{50%{transform:scaleY(.25)}}
+@keyframes fx-rasca{from{transform:translate(-4px,-22px) rotate(48deg)}to{transform:translate(2px,-32px) rotate(76deg)}}
+@keyframes fx-estornudo{40%{transform:rotate(-14deg) translateY(-9px)}55%{transform:rotate(15deg) translateY(13px)}}
+@keyframes fx-ladra{50%{transform:translateY(-9px) rotate(-5deg)}}
+@keyframes fx-sacude{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes fx-estira{40%,70%{transform:scale(1.14,.82)}}
+@keyframes fx-manos{40%,70%{transform:translate(-14px,3px) rotate(34deg)}}
+@keyframes fx-cuelga{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes fx-aplasta{35%{transform:scale(1.18,.72)}65%{transform:scale(.93,1.1)}}
+@keyframes fx-vuela{from{opacity:0;transform:scale(.4)}20%{opacity:1}to{opacity:0;transform:translate(var(--dx),-80px) scale(1.2)}}
+@keyframes fx-aparece{from{transform:scale(0)}}
+@keyframes fx-menu{from{opacity:0;transform:translateY(-12px) scale(.92)}}
+@keyframes fx-mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.1)}}
+@keyframes fx-abanico{from{translate:0 0;scale:.2;opacity:0}}
+@keyframes fx-entra{from{opacity:0;transform:translateY(12px) scale(.8)}}
+@keyframes fx-respira{50%{transform:translateY(-3px) scale(1.04)}}
+@keyframes fx-late{50%{transform:scale(1.25)}}
+/* en las apps: por encima de las pestañas, y escondido fuera de la sesión */
+#foxy{z-index:900}#fx-menu,#fx-marca{z-index:910}.fx-esc,.fx-cosa{z-index:890}.fx-puf,.fx-vuela,.fx-caja{z-index:905}
+#raiz{display:contents}
+.sin-foxy #foxy,.sin-foxy #fx-menu,.sin-foxy #fx-marca,.sin-foxy .fx-esc,.sin-foxy .fx-cosa,.sin-foxy #fx-boton{display:none!important}
